@@ -571,9 +571,81 @@
     @media (min-width: 480px) {
       .app { padding-top: 8px; }
     }
+
+    /* —— Gate de senha (demo) —— */
+    body.locked .app,
+    body.locked .nav { visibility: hidden; pointer-events: none; }
+    .gate {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 165, 75, 0.18), transparent 55%),
+        var(--bg);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    body.locked .gate { display: flex; }
+    .gate-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 22px 22px;
+      text-align: center;
+    }
+    .gate-card .brand {
+      font-family: var(--display);
+      font-size: 28px;
+      margin: 0 0 6px;
+    }
+    .gate-card .brand span { color: var(--amber); }
+    .gate-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .gate-card input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .gate-card input:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+    .gate-card .cta { margin-top: 4px; }
+    .gate-err {
+      min-height: 18px;
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--coral);
+    }
   </style>
 </head>
-<body>
+<body class="locked">
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <h1 class="brand" id="gate-title">Pista<span>.</span></h1>
+      <p>Acesso da escola — digite a senha para entrar.</p>
+      <form id="gate-form">
+        <input type="password" id="gate-pass" name="password" autocomplete="current-password" placeholder="Senha" autofocus />
+        <button type="submit" class="cta">Entrar</button>
+        <p class="gate-err" id="gate-err" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
   <div class="app">
     <header class="topbar">
       <h1 class="brand">Pista<span>.</span></h1>
@@ -611,6 +683,42 @@
   </nav>
 
   <script>
+    /* Senha demo (não é segurança de banco — só trava curiosos com o link).
+       Troque SITE_PASS se quiser outra. */
+    const SITE_PASS = "pista2026";
+    const GATE_KEY = "pista-gate-v1";
+
+    async function sha256(text) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function unlockIfNeeded() {
+      const saved = sessionStorage.getItem(GATE_KEY);
+      const expected = await sha256(SITE_PASS);
+      if (saved === expected) {
+        document.body.classList.remove("locked");
+        return;
+      }
+      const form = document.getElementById("gate-form");
+      const input = document.getElementById("gate-pass");
+      const err = document.getElementById("gate-err");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const got = await sha256(input.value.trim());
+        if (got === expected) {
+          sessionStorage.setItem(GATE_KEY, expected);
+          document.body.classList.remove("locked");
+          err.textContent = "";
+        } else {
+          err.textContent = "Senha incorreta.";
+          input.select();
+        }
+      });
+    }
+    unlockIfNeeded();
+
     const STORAGE_KEY = "pista-unlocks-v2";
     const PRACTICE_KEY = "pista-practice-v2";
 
