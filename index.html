@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141210" />
+  <title>Pista — Catálogo de Passos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141210;
+      --bg-elev: #1e1b18;
+      --bg-soft: #28241f;
+      --line: #3a342c;
+      --text: #f3ebe0;
+      --muted: #a89a88;
+      --amber: #e8a54b;
+      --amber-dim: #b8792e;
+      --sage: #8fbc8f;
+      --coral: #e07a5f;
+      --locked: #5a5248;
+      --radius: 14px;
+      --font: "Outfit", system-ui, sans-serif;
+      --display: "Fraunces", Georgia, serif;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 165, 75, 0.14), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(224, 122, 95, 0.08), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; }
+
+    .app {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100%;
+      padding: 0 16px calc(88px + var(--safe-b));
+      position: relative;
+    }
+
+    /* —— Top bar —— */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 8px;
+      gap: 12px;
+    }
+    .brand {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .brand span { color: var(--amber); }
+    .role-switch {
+      display: flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .role-switch button {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: 0.2s ease;
+    }
+    .role-switch button.active {
+      background: var(--amber);
+      color: #1a140c;
+    }
+
+    /* —— Views —— */
+    .view { display: none; animation: fadeIn 0.28s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .greeting { margin: 8px 0 20px; }
+    .greeting h2 {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .greeting p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* —— Progress ring strip —— */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 22px;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+    .stat span { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    /* —— Dance cards —— */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .dance-card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .dance-card:active { transform: scale(0.985); }
+    .dance-card:hover { border-color: var(--amber-dim); }
+    .dance-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dance-card h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .dance-card .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(232, 165, 75, 0.15);
+      color: var(--amber);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber-dim), var(--amber));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* —— Step list —— */
+    .back-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 16px;
+    }
+    .back-btn {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      display: grid; place-items: center;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .back-row h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 22px;
+      flex: 1;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .chip {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      transition: 0.15s;
+    }
+    .step-item:not(.locked):hover { border-color: var(--amber-dim); }
+    .step-item.locked {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .step-num {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      display: grid; place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    .step-item.locked .step-num { color: var(--locked); }
+    .step-body { flex: 1; min-width: 0; }
+    .step-body strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .step-body span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .step-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sage);
+    }
+    .step-item.locked .step-badge { color: var(--locked); }
+
+    /* —— Teacher toggle on step —— */
+    .unlock-toggle {
+      width: 44px; height: 28px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      position: relative;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+    .unlock-toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: 0.2s;
+    }
+    .unlock-toggle.on {
+      background: rgba(143, 188, 143, 0.25);
+      border-color: var(--sage);
+    }
+    .unlock-toggle.on::after {
+      left: 19px;
+      background: var(--sage);
+    }
+
+    /* —— Step detail —— */
+    .video-shell {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      max-height: 52vh;
+      margin-left: auto;
+      margin-right: auto;
+      background:
+        linear-gradient(160deg, #2a241c 0%, #1a1612 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .video-shell video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+    .video-shell .floor {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 24px,
+          rgba(232, 165, 75, 0.04) 24px,
+          rgba(232, 165, 75, 0.04) 25px
+        );
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 1;
+    }
+    .play-btn {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #1a140c;
+      display: grid; place-items: center;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(232, 165, 75, 0.35);
+      transition: transform 0.15s;
+    }
+    .play-btn:active { transform: scale(0.94); }
+    .video-placeholder p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .video-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .ctrl {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .ctrl.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: rgba(232, 165, 75, 0.1);
+    }
+
+    .detail-title {
+      font-family: var(--display);
+      font-size: 26px;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .detail-meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 18px;
+    }
+
+    .cue-list {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .cue-list h4 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .cue-list ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .cue-list li {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .cue-list li:last-child { margin-bottom: 0; }
+
+    .tip {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(224, 122, 95, 0.1);
+      border: 1px solid rgba(224, 122, 95, 0.25);
+      border-radius: 12px;
+      font-size: 13px;
+      color: #f0c4b8;
+      margin-bottom: 16px;
+    }
+    .tip strong { color: var(--coral); }
+
+    /* —— Practice —— */
+    .practice-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .check {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--line);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: grid; place-items: center;
+      transition: 0.15s;
+    }
+    .check.done {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #1a140c;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .practice-card.done-item { opacity: 0.55; }
+    .practice-card.done-item strong { text-decoration: line-through; }
+
+    .cta {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--amber);
+      color: #1a140c;
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+      margin-top: 8px;
+      box-shadow: 0 6px 20px rgba(232, 165, 75, 0.25);
+    }
+    .cta.secondary {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      box-shadow: none;
+      margin-top: 8px;
+    }
+
+    /* —— Teacher banner —— */
+    .teacher-banner {
+      background: linear-gradient(135deg, rgba(143, 188, 143, 0.15), rgba(232, 165, 75, 0.1));
+      border: 1px solid rgba(143, 188, 143, 0.3);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .teacher-banner strong { color: var(--sage); }
+
+    .student-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    /* —— Bottom nav —— */
+    .nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(20, 18, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 8px 16px calc(8px + var(--safe-b));
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 440px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .nav button {
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav button .ico { font-size: 18px; line-height: 1; }
+    .nav button.active { color: var(--amber); }
+
+    .empty {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .aula-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    @media (min-width: 480px) {
+      .app { padding-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="brand">Pista<span>.</span></h1>
+      <div class="role-switch" role="group" aria-label="Modo">
+        <button type="button" id="role-aluno" class="active" data-role="aluno">Aluno</button>
+        <button type="button" id="role-prof" data-role="prof">Professor</button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="view-home" class="view active"></section>
+
+    <!-- DANCE STEPS -->
+    <section id="view-dance" class="view"></section>
+
+    <!-- STEP DETAIL -->
+    <section id="view-step" class="view"></section>
+
+    <!-- PRACTICE -->
+    <section id="view-practice" class="view"></section>
+  </div>
+
+  <nav class="nav" aria-label="Principal">
+    <div class="nav-inner">
+      <button type="button" data-nav="home" class="active">
+        <span class="ico">◎</span> Início
+      </button>
+      <button type="button" data-nav="practice">
+        <span class="ico">✦</span> Treinar
+      </button>
+      <button type="button" data-nav="dance" id="nav-passos" disabled style="opacity:0.4">
+        <span class="ico">☰</span> Passos
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "pista-unlocks-v2";
+    const PRACTICE_KEY = "pista-practice-v2";
+
+    const DANCES = [
+      {
+        id: "samba",
+        name: "Samba de Gafieira",
+        teacher: "Prof. Ricardo",
+        color: "#e8a54b",
+        steps: [
+          {
+            id: "s1", name: "Caminhada básica",
+            level: "base", aula: "Aula 1",
+            cues: [
+              "Pés paralelos, peso no pé esquerdo (condutor).",
+              "Passo à frente com o direito, depois o esquerdo acompanha.",
+              "Joelho flexível — não trave no chão.",
+              "Marcação: 1 · 2 · 3 · 4 no tempo do samba."
+            ],
+            tip: "O peito conduz; o pé só acompanha. Se o tronco travar, o passo ‘morre’."
+          },
+          {
+            id: "s2", name: "Balanço",
+            level: "base", aula: "Aula 1",
+            cues: [
+              "Peso alterna esquerda ↔ direita no lugar.",
+              "Quadril acompanha o peso sem exagerar.",
+              "Braço do condutor mantém o frame estável."
+            ],
+            tip: "Pense em ‘transferir peso’, não em ‘balançar o corpo’."
+          },
+          {
+            id: "s3", name: "Giro da conduzida (cruzado)",
+            level: "intermediário", aula: "Aula 3",
+            cues: [
+              "Condutor eleva a mão esquerda (sinal de giro).",
+              "Conduzida gira no sentido horário sobre o pé direito.",
+              "Pé esquerdo cruza na frente ao completar a volta.",
+              "Condutor dá espaço com o corpo — não puxe o braço."
+            ],
+            tip: "O giro começa no peito da conduzida; a mão só indica direção."
+          },
+          {
+            id: "s4", name: "Gancho",
+            level: "intermediário", aula: "Aula 4",
+            cues: [
+              "Da caminhada, condutor ‘prende’ a conduzida no eixo.",
+              "Conduzida encaixa o gancho com a perna livre atrás da perna do condutor.",
+              "Saída: soltar no tempo 3–4 para retomar a caminhada."
+            ],
+            tip: "Sem pressão no ombro — o gancho é perna + eixo, não força de braço."
+          },
+          {
+            id: "s5", name: "Picadinho",
+            level: "intermediário", aula: "Aula 5",
+            cues: [
+              "Passos curtos e rápidos no lugar, quase no mesmo ponto.",
+              "Joelho ‘mola’ a cada marcação.",
+              "Manter conexão de mãos sem tensionar."
+            ],
+            tip: "Quanto menor o passo, mais limpo fica o ritmo."
+          },
+          {
+            id: "s6", name: "Tirada de perna",
+            level: "avançado", aula: "Aula 7",
+            cues: [
+              "Condutor cria espaço lateral com o tronco.",
+              "Conduzida estende a perna livre com ponta no chão.",
+              "Recolher no tempo certo para não perder o eixo."
+            ],
+            tip: "Extensão da perna vem do quadril, não do joelho ‘chutado’."
+          },
+          {
+            id: "s7", name: "Bônus / romântico",
+            level: "avançado", aula: "Aula 8",
+            cues: [
+              "Aproximação do frame (peito a peito mais fechado).",
+              "Passos menores, mais pausa no 2.",
+              "Saída suave de volta à caminhada."
+            ],
+            tip: "É intenção musical, não abraço apertado."
+          },
+          {
+            id: "s8", name: "Cruzado atrás",
+            level: "avançado", aula: "Aula 9",
+            cues: [
+              "Pé livre cruza atrás do pé de apoio.",
+              "Peso transfere só depois do cruzamento estável.",
+              "Olhar na direção do deslocamento."
+            ],
+            tip: "Se perder o equilíbrio, encurte o cruzamento."
+          }
+        ]
+      },
+      {
+        id: "forro",
+        name: "Forró",
+        teacher: "Aula 17/12",
+        steps: [
+          {
+            id: "f1", name: "Base 2 e 2",
+            level: "base", aula: "Aula 17/12", video: "clips/forro/01-base-2e2.mp4",
+            cues: ["Dois pra um lado, dois pro outro.", "Assista em 0,5× se precisar ver o peso dos pés."],
+            tip: "Clip curto — loop e memorize a transferência de peso."
+          },
+          {
+            id: "f2", name: "Base Frente e Trás",
+            level: "base", aula: "Aula 17/12", video: "clips/forro/02-base-frente-tras.mp4",
+            cues: ["Deslocamento frente e trás no eixo do casal.", "Mantenha o frame estável enquanto anda."],
+            tip: "Compare com a Base 2 e 2: mesmo ritmo, eixo diferente."
+          },
+          {
+            id: "f3", name: "Abertura",
+            level: "base", aula: "Aula 17/12", video: "clips/forro/03-abertura.mp4",
+            cues: ["Abre o casal sem perder a conexão de mão.", "Fecha de volta limpo no tempo."],
+            tip: "A abertura é visual — o peso continua centrado."
+          },
+          {
+            id: "f4", name: "Chuveirinho",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/forro/04-chuveirinho.mp4",
+            cues: ["Braço sobe criando o ‘chuveiro’.", "A dama passa por baixo / gira conforme a condução."],
+            tip: "Braço alto demais trava o ombro — altura confortável."
+          },
+          {
+            id: "f5", name: "Giro da Dama",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/forro/05-giro-dama.mp4",
+            cues: ["Sinal de mão para o giro.", "Dama gira no próprio eixo e volta de frente."],
+            tip: "Clip bem curto (2s) — use 0,5× e pause no meio."
+          },
+          {
+            id: "f6", name: "Giro do Cavalheiro",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/forro/06-giro-cavalheiro.mp4",
+            cues: ["Agora quem gira é o cavalheiro.", "Dama sustenta o espaço / conexão."],
+            tip: "Mesma lógica do giro da dama, papéis invertidos."
+          },
+          {
+            id: "f7", name: "Giro do Cavalheiro — Mergulho",
+            level: "avançado", aula: "Aula 17/12", video: "clips/forro/07-giro-cavalheiro-mergulho.mp4",
+            cues: ["Giro do cavalheiro com a variação de mergulho.", "Atenção ao equilíbrio e à saída."],
+            tip: "Veja onde o tronco ‘mergulha’ sem perder o eixo."
+          },
+          {
+            id: "f8", name: "Giro do Cavalheiro trocando a mão por trás",
+            level: "avançado", aula: "Aula 17/12", video: "clips/forro/08-giro-cavalheiro-mao-atras.mp4",
+            cues: ["Durante o giro, a mão troca por trás.", "Não force o ombro na troca."],
+            tip: "Pause no momento da troca de mão — é o ponto-chave."
+          },
+          {
+            id: "f9", name: "Torneirinha",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/forro/09-torneirinha.mp4",
+            cues: ["Figura da torneirinha em sequência.", "Mãos e eixo andam juntos."],
+            tip: "Repita o vídeo até reconhecer o começo e o fim da figura."
+          },
+          {
+            id: "f10", name: "Toalha (Costas com costas)",
+            level: "avançado", aula: "Aula 17/12", video: "clips/forro/10-toalha.mp4",
+            cues: ["Costas com costas — a ‘toalha’.", "Giram mantendo o contato e a conexão de mão."],
+            tip: "Olhe o timing em que as costas se encontram."
+          },
+          {
+            id: "f11", name: "Enrolar a dama",
+            level: "avançado", aula: "Aula 17/12", video: "clips/forro/11-enrolar-dama.mp4",
+            cues: ["Condução em espiral enrolando a dama.", "Desenrolar no tempo da frase."],
+            tip: "Não enrole o ombro — só braço e conexão."
+          },
+          {
+            id: "f12", name: "Dama no lado",
+            level: "avançado", aula: "Aula 17/12", video: "clips/forro/12-dama-no-lado.mp4",
+            cues: ["Dama fica ao lado do cavalheiro.", "Figura mais longa — use 0,75× na primeira vez."],
+            tip: "Clip longo (~1 min): foque nas entradas e saídas."
+          },
+          {
+            id: "f13", name: "Inversão de lado",
+            level: "avançado", aula: "Aula 17/12", video: "clips/forro/13-inversao-lado.mp4",
+            cues: ["Troca de lado do casal.", "Quem conduz indica a inversão sem puxar."],
+            tip: "Compare com ‘Dama no lado’ — é a transição."
+          },
+          {
+            id: "f14", name: "Túnel ou Argola",
+            level: "avançado", aula: "Aula 17/12", video: "clips/forro/14-tunel-argola.mp4",
+            cues: ["Passagem em túnel / argola com os braços.", "Cabeça e ombros passam sem forçar."],
+            tip: "Em 0,5× fica claro o caminho da cabeça sob o braço."
+          },
+          {
+            id: "f15", name: "Aviãozinho",
+            level: "avançado", aula: "Aula 17/12", video: "clips/forro/15-aviaozinho.mp4",
+            cues: ["Figura do aviãozinho.", "Abertura dos braços + equilíbrio do casal."],
+            tip: "Feche a lista com esse — bom pra treinar no fim da sessão."
+          }
+        ]
+      },
+      {
+        id: "bolero",
+        name: "Bolero",
+        teacher: "Prof. Ricardo",
+        steps: [
+          {
+            id: "b1", name: "Básico em caixa",
+            level: "base", aula: "Aula 1",
+            cues: [
+              "Frente · lado · fecha · trás · lado · fecha.",
+              "Passos longos e suaves (caráter romântico).",
+              "Pausa elegante no fechamento."
+            ],
+            tip: "No bolero, a beleza está no controle — não na pressa."
+          },
+          {
+            id: "b2", name: "Abertura lateral",
+            level: "base", aula: "Aula 2",
+            cues: [
+              "Abrir o frame para o lado sem soltar a conexão.",
+              "Olhar acompanha a abertura.",
+              "Voltar ao básico no tempo."
+            ],
+            tip: "Abertura é visual; o peso continua centrado."
+          },
+          {
+            id: "b3", name: "Giro com pausa",
+            level: "intermediário", aula: "Aula 3",
+            cues: [
+              "Giro lento com pausa no meio da frase.",
+              "Condutor sustenta o equilíbrio da conduzida.",
+              "Retomar o caixa sem corrida."
+            ],
+            tip: "A pausa é musical — respire junto com a música."
+          },
+          {
+            id: "b4", name: "Caminhada diagonal",
+            level: "intermediário", aula: "Aula 5",
+            cues: [
+              "Deslocamento em diagonal pela pista.",
+              "Passos do mesmo comprimento.",
+              "Frame paralelo ao deslocamento."
+            ],
+            tip: "Olhe para onde vão — o corpo segue o olhar."
+          },
+          {
+            id: "b5", name: "Figura de abraço",
+            level: "avançado", aula: "Aula 6",
+            cues: [
+              "Aproximação controlada do frame.",
+              "Passos mínimos no lugar.",
+              "Saída suave para não quebrar o clima."
+            ],
+            tip: "Intenção > amplitude."
+          }
+        ]
+      }
+    ];
+
+    /* Default unlocks: forró = aula inteira liberada (demo com vídeo real) */
+    const DEFAULT_UNLOCKS = {
+      samba: ["s1", "s2", "s3", "s4"],
+      forro: ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14", "f15"],
+      bolero: ["b1", "b2"]
+    };
+
+    const STUDENTS = [
+      { id: "felipe", name: "Felipe Mendes" },
+      { id: "ana", name: "Ana Costa" },
+      { id: "bruno", name: "Bruno Lima" }
+    ];
+
+    let state = {
+      role: "aluno",
+      view: "home",
+      danceId: null,
+      stepId: null,
+      filter: "todos",
+      studentId: "felipe",
+      viewMode: "condutor", // condutor | conduzido
+      speed: "1",
+      unlocks: loadUnlocks(),
+      practiced: loadPracticed()
+    };
+
+    function loadUnlocks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return structuredClone(DEFAULT_UNLOCKS);
+    }
+    function saveUnlocks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.unlocks));
+    }
+    function loadPracticed() {
+      try {
+        const raw = localStorage.getItem(PRACTICE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return {};
+    }
+    function savePracticed() {
+      localStorage.setItem(PRACTICE_KEY, JSON.stringify(state.practiced));
+    }
+
+    function danceById(id) { return DANCES.find(d => d.id === id); }
+    function stepById(dance, stepId) { return dance.steps.find(s => s.id === stepId); }
+    function isUnlocked(danceId, stepId) {
+      return (state.unlocks[danceId] || []).includes(stepId);
+    }
+    function unlockedCount(danceId) {
+      return (state.unlocks[danceId] || []).length;
+    }
+    function totals() {
+      let unlocked = 0, total = 0;
+      for (const d of DANCES) {
+        total += d.steps.length;
+        unlocked += unlockedCount(d.id);
+      }
+      return { unlocked, total, dances: DANCES.length };
+    }
+
+    /* —— Navigation —— */
+    function go(view, opts = {}) {
+      state.view = view;
+      if (opts.danceId !== undefined) state.danceId = opts.danceId;
+      if (opts.stepId !== undefined) state.stepId = opts.stepId;
+      if (opts.filter !== undefined) state.filter = opts.filter;
+      render();
+    }
+
+    document.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const v = btn.dataset.nav;
+        if (v === "dance") {
+          if (state.danceId) go("dance");
+          return;
+        }
+        go(v === "home" ? "home" : "practice");
+      });
+    });
+
+    document.getElementById("role-aluno").addEventListener("click", () => {
+      state.role = "aluno";
+      render();
+    });
+    document.getElementById("role-prof").addEventListener("click", () => {
+      state.role = "prof";
+      render();
+    });
+
+    /* —— Render —— */
+    function render() {
+      document.getElementById("role-aluno").classList.toggle("active", state.role === "aluno");
+      document.getElementById("role-prof").classList.toggle("active", state.role === "prof");
+
+      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      const map = { home: "view-home", dance: "view-dance", step: "view-step", practice: "view-practice" };
+      document.getElementById(map[state.view]).classList.add("active");
+
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        const active =
+          (btn.dataset.nav === "home" && state.view === "home") ||
+          (btn.dataset.nav === "practice" && state.view === "practice") ||
+          (btn.dataset.nav === "dance" && (state.view === "dance" || state.view === "step"));
+        btn.classList.toggle("active", active);
+      });
+
+      const navPassos = document.getElementById("nav-passos");
+      navPassos.disabled = !state.danceId;
+      navPassos.style.opacity = state.danceId ? "1" : "0.4";
+
+      if (state.view === "home") renderHome();
+      if (state.view === "dance") renderDance();
+      if (state.view === "step") renderStep();
+      if (state.view === "practice") renderPractice();
+    }
+
+    function renderHome() {
+      const el = document.getElementById("view-home");
+      const t = totals();
+      const student = STUDENTS.find(s => s.id === state.studentId);
+
+      let teacherBlock = "";
+      if (state.role === "prof") {
+        teacherBlock = `
+          <div class="teacher-banner">
+            <strong>Modo professor</strong> — escolha o aluno e abra a dança para liberar/ocultar passos. O aluno só vê o que você liberou.
+          </div>
+          <label class="section-label" for="student-sel">Aluno</label>
+          <select id="student-sel" class="student-select">
+            ${STUDENTS.map(s => `<option value="${s.id}" ${s.id === state.studentId ? "selected" : ""}>${s.name}</option>`).join("")}
+          </select>
+        `;
+      }
+
+      el.innerHTML = `
+        <div class="greeting">
+          <h2>${state.role === "prof" ? "Painel da escola" : `Olá, ${student.name.split(" ")[0]}`}</h2>
+          <p>${state.role === "prof"
+            ? "Liberar passos conforme a aula — o aluno treina em casa com clareza."
+            : "Seus ritmos e o que você já desbloqueou."}</p>
+        </div>
+        ${teacherBlock}
+        <div class="stats">
+          <div class="stat"><strong>${t.unlocked}</strong><span>passos liberados</span></div>
+          <div class="stat"><strong>${t.total}</strong><span>no catálogo</span></div>
+          <div class="stat"><strong>${t.dances}</strong><span>ritmos</span></div>
+        </div>
+        <p class="section-label">${state.role === "prof" ? "Ritmos da escola" : "Minhas danças"}</p>
+        ${DANCES.map(d => {
+          const u = unlockedCount(d.id);
+          const pct = Math.round((u / d.steps.length) * 100);
+          return `
+            <button type="button" class="dance-card" data-open-dance="${d.id}">
+              <div class="dance-card-top">
+                <div>
+                  <h3>${d.name}</h3>
+                  <div class="meta">${d.teacher} · ${u} de ${d.steps.length} passos</div>
+                </div>
+                <span class="pill">${pct}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </button>
+          `;
+        }).join("")}
+        ${state.role === "aluno" ? `
+          <button type="button" class="cta" id="btn-treinar">Treinar passos de hoje</button>
+        ` : ""}
+      `;
+
+      el.querySelectorAll("[data-open-dance]").forEach(btn => {
+        btn.addEventListener("click", () => go("dance", { danceId: btn.dataset.openDance, filter: "todos" }));
+      });
+      const treinar = el.querySelector("#btn-treinar");
+      if (treinar) treinar.addEventListener("click", () => go("practice"));
+      const sel = el.querySelector("#student-sel");
+      if (sel) sel.addEventListener("change", e => { state.studentId = e.target.value; render(); });
+    }
+
+    function renderDance() {
+      const el = document.getElementById("view-dance");
+      const dance = danceById(state.danceId);
+      if (!dance) { go("home"); return; }
+
+      const filters = [
+        { id: "todos", label: "Todos" },
+        { id: "liberados", label: "Liberados" },
+        { id: "bloqueados", label: state.role === "prof" ? "A liberar" : "Bloqueados" }
+      ];
+
+      let steps = dance.steps;
+      if (state.filter === "liberados") steps = steps.filter(s => isUnlocked(dance.id, s.id));
+      if (state.filter === "bloqueados") steps = steps.filter(s => !isUnlocked(dance.id, s.id));
+
+      el.innerHTML = `
+        <div class="back-row">
+          <button type="button" class="back-btn" id="back-home" aria-label="Voltar">←</button>
+          <h2>${dance.name}</h2>
+        </div>
+        ${state.role === "prof" ? `
+          <div class="teacher-banner">
+            Toque no interruptor para <strong>liberar</strong> ou <strong>ocultar</strong> o passo para ${STUDENTS.find(s => s.id === state.studentId).name.split(" ")[0]}.
+          </div>
+        ` : `
+          <p style="margin:-8px 0 14px;color:var(--muted);font-size:13px">
+            ${unlockedCount(dance.id)} liberados · só esses aparecem completos no modo aluno
+          </p>
+        `}
+        <div class="filter-row">
+          ${filters.map(f => `
+            <button type="button" class="chip ${state.filter === f.id ? "active" : ""}" data-filter="${f.id}">${f.label}</button>
+          `).join("")}
+        </div>
+        ${steps.length === 0 ? `<div class="empty">Nenhum passo neste filtro.</div>` : ""}
+        ${steps.map((s, i) => {
+          const unlocked = isUnlocked(dance.id, s.id);
+          const lockedForStudent = state.role === "aluno" && !unlocked;
+          return `
+            <button type="button" class="step-item ${lockedForStudent ? "locked" : ""}"
+              data-step="${s.id}" ${lockedForStudent ? "disabled" : ""}>
+              <span class="step-num">${lockedForStudent ? "🔒" : String(dance.steps.indexOf(s) + 1).padStart(2, "0")}</span>
+              <span class="step-body">
+                <strong>${s.name}</strong>
+                <span>${s.level} · ${s.aula}</span>
+              </span>
+              ${state.role === "prof"
+                ? `<span class="unlock-toggle ${unlocked ? "on" : ""}" data-toggle="${s.id}" title="Liberar"></span>`
+                : `<span class="step-badge">${unlocked ? "seu" : ""}</span>`
+              }
+            </button>
+          `;
+        }).join("")}
+      `;
+
+      el.querySelector("#back-home").addEventListener("click", () => go("home"));
+      el.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => go("dance", { filter: btn.dataset.filter }));
+      });
+      el.querySelectorAll("[data-step]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          if (e.target.closest("[data-toggle]")) return;
+          if (state.role === "aluno" && !isUnlocked(dance.id, btn.dataset.step)) return;
+          go("step", { stepId: btn.dataset.step });
+        });
+      });
+      el.querySelectorAll("[data-toggle]").forEach(tog => {
+        tog.addEventListener("click", e => {
+          e.stopPropagation();
+          toggleUnlock(dance.id, tog.dataset.toggle);
+          render();
+        });
+      });
+    }
+
+    function toggleUnlock(danceId, stepId) {
+      if (!state.unlocks[danceId]) state.unlocks[danceId] = [];
+      const list = state.unlocks[danceId];
+      const idx = list.indexOf(stepId);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(stepId);
+      saveUnlocks();
+    }
+
+    function renderStep() {
+      const el = document.getElementById("view-step");
+      const dance = danceById(state.danceId);
+      const step = stepById(dance, state.stepId);
+      if (!dance || !step) { go("dance"); return; }
+
+      const speeds = ["0.5", "0.75", "1"];
+      const views = [
+        { id: "condutor", label: "Quem conduz" },
+        { id: "conduzido", label: "Quem é conduzido" }
+      ];
+
+      const hasVideo = Boolean(step.video);
+      const videoBlock = hasVideo
+        ? `<video id="step-video" playsinline controls preload="metadata" src="${step.video}"></video>`
+        : `<div class="floor"></div>
+           <div class="video-placeholder">
+             <button type="button" class="play-btn" id="play-mock" aria-label="Reproduzir">▶</button>
+             <p>Vídeo demo · visão ${state.viewMode === "condutor" ? "de quem conduz" : "de quem é conduzido"} · ${state.speed}×</p>
+           </div>`;
+
+      el.innerHTML = `
+        <div class="back-row">
+          <button type="button" class="back-btn" id="back-dance" aria-label="Voltar">←</button>
+          <h2 style="font-size:16px;font-family:var(--font);font-weight:600;color:var(--muted)">${dance.name}</h2>
+        </div>
+
+        <div class="video-shell">${videoBlock}</div>
+
+        <div class="video-controls">
+          ${views.map(v => `
+            <button type="button" class="ctrl ${state.viewMode === v.id ? "active" : ""}" data-view="${v.id}">${v.label}</button>
+          `).join("")}
+          ${speeds.map(s => `
+            <button type="button" class="ctrl ${state.speed === s ? "active" : ""}" data-speed="${s}">${s}×</button>
+          `).join("")}
+        </div>
+
+        <h3 class="detail-title">${step.name}</h3>
+        <p class="detail-meta">${step.level} · ${step.aula} · ${dance.teacher}</p>
+
+        <div class="cue-list">
+          <h4>Como fazer</h4>
+          <ol>
+            ${step.cues.map(c => `<li>${c}</li>`).join("")}
+          </ol>
+        </div>
+
+        <div class="tip"><div><strong>Dica — </strong>${step.tip}</div></div>
+
+        <button type="button" class="cta" id="add-practice">Marcar para treinar hoje</button>
+        <button type="button" class="cta secondary" id="back-list">Voltar à lista</button>
+      `;
+
+      el.querySelector("#back-dance").addEventListener("click", () => go("dance"));
+      el.querySelector("#back-list").addEventListener("click", () => go("dance"));
+
+      const videoEl = el.querySelector("#step-video");
+      if (videoEl) {
+        videoEl.playbackRate = Number(state.speed);
+        // keep rate if user changes speed without remounting awkwardly
+      }
+
+      el.querySelectorAll("[data-view]").forEach(btn => {
+        btn.addEventListener("click", () => { state.viewMode = btn.dataset.view; render(); });
+      });
+      el.querySelectorAll("[data-speed]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.speed = btn.dataset.speed;
+          const v = document.getElementById("step-video");
+          if (v) {
+            v.playbackRate = Number(state.speed);
+            el.querySelectorAll("[data-speed]").forEach(b => b.classList.toggle("active", b.dataset.speed === state.speed));
+          } else {
+            render();
+          }
+        });
+      });
+      const playMock = el.querySelector("#play-mock");
+      if (playMock) {
+        playMock.addEventListener("click", () => {
+          const p = el.querySelector(".video-placeholder p");
+          p.textContent = `▶ Simulando reprodução em ${state.speed}× (no app real, entra o vídeo da escola)`;
+        });
+      }
+      el.querySelector("#add-practice").addEventListener("click", () => {
+        const key = `${dance.id}:${step.id}`;
+        state.practiced[key] = false;
+        if (!state._practiceList) state._practiceList = loadPracticeList();
+        if (!state._practiceList.includes(key)) state._practiceList.push(key);
+        savePracticeList();
+        const btn = el.querySelector("#add-practice");
+        btn.textContent = "✓ Na lista de treino";
+        btn.style.opacity = "0.7";
+      });
+    }
+
+    function loadPracticeList() {
+      try {
+        const raw = localStorage.getItem("pista-practice-list-v1");
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      // default: all unlocked steps as "to practice"
+      const list = [];
+      for (const d of DANCES) {
+        for (const s of d.steps) {
+          if (isUnlocked(d.id, s.id)) list.push(`${d.id}:${s.id}`);
+        }
+      }
+      return list.slice(0, 6);
+    }
+    function savePracticeList() {
+      localStorage.setItem("pista-practice-list-v1", JSON.stringify(state._practiceList || []));
+    }
+
+    function renderPractice() {
+      const el = document.getElementById("view-practice");
+      if (!state._practiceList) state._practiceList = loadPracticeList();
+
+      // filter to only unlocked
+      const items = state._practiceList
+        .map(key => {
+          const [danceId, stepId] = key.split(":");
+          const dance = danceById(danceId);
+          const step = dance && stepById(dance, stepId);
+          if (!dance || !step || !isUnlocked(danceId, stepId)) return null;
+          return { key, dance, step, done: !!state.practiced[key] };
+        })
+        .filter(Boolean);
+
+      el.innerHTML = `
+        <div class="greeting">
+          <h2>Treinar hoje</h2>
+          <p>Revise os passos liberados — pause o vídeo, veja de novo, memorize.</p>
+        </div>
+        ${items.length === 0 ? `<div class="empty">Nenhum passo na lista. Abra um passo e toque em “Marcar para treinar hoje”.</div>` : ""}
+        ${items.map(({ key, dance, step, done }) => `
+          <div class="practice-card ${done ? "done-item" : ""}" data-practice-key="${key}">
+            <button type="button" class="check ${done ? "done" : ""}" data-check="${key}" aria-label="Marcar feito">${done ? "✓" : ""}</button>
+            <div style="flex:1;min-width:0">
+              <strong style="display:block;font-size:14px">${step.name}</strong>
+              <span style="font-size:12px;color:var(--muted)">${dance.name}</span>
+              <span class="aula-tag">${step.aula}</span>
+            </div>
+            <button type="button" class="ctrl" data-open="${key}" style="flex-shrink:0">Ver</button>
+          </div>
+        `).join("")}
+        ${items.length ? `<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:16px">${items.filter(i => i.done).length} de ${items.length} revisados</p>` : ""}
+      `;
+
+      el.querySelectorAll("[data-check]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.check;
+          state.practiced[k] = !state.practiced[k];
+          savePracticed();
+          render();
+        });
+      });
+      el.querySelectorAll("[data-open]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [danceId, stepId] = btn.dataset.open.split(":");
+          go("step", { danceId, stepId });
+        });
+      });
+    }
+
+    // boot
+    state._practiceList = loadPracticeList();
+    render();
+  </script>
+</body>
+</html>
