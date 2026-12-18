@@ -719,97 +719,75 @@
     }
     unlockIfNeeded();
 
-    const STORAGE_KEY = "pista-unlocks-v3";
-    const PRACTICE_KEY = "pista-practice-v3";
+    const STORAGE_KEY = "pista-unlocks-v4";
+    const PRACTICE_KEY = "pista-practice-v4";
 
     const DANCES = [
       {
         id: "samba",
         name: "Samba de Gafieira",
-        teacher: "Prof. Ricardo",
+        teacher: "Aula 17/12",
         color: "#e8a54b",
         steps: [
           {
-            id: "s1", name: "Caminhada básica",
-            level: "base", aula: "Aula 1",
-            cues: [
-              "Pés paralelos, peso no pé esquerdo (condutor).",
-              "Passo à frente com o direito, depois o esquerdo acompanha.",
-              "Joelho flexível — não trave no chão.",
-              "Marcação: 1 · 2 · 3 · 4 no tempo do samba."
-            ],
-            tip: "O peito conduz; o pé só acompanha. Se o tronco travar, o passo ‘morre’."
+            id: "s1", name: "Base",
+            level: "base", aula: "Aula 17/12", video: "clips/samba/03-base.mp4",
+            cues: ["Base da gafieira — eixo e marcação.", "Assista em 0,5× pra ver o peso dos pés."],
+            tip: "É a base de tudo — memorize antes das figuras."
           },
           {
-            id: "s2", name: "Balanço",
-            level: "base", aula: "Aula 1",
-            cues: [
-              "Peso alterna esquerda ↔ direita no lugar.",
-              "Quadril acompanha o peso sem exagerar.",
-              "Braço do condutor mantém o frame estável."
-            ],
-            tip: "Pense em ‘transferir peso’, não em ‘balançar o corpo’."
+            id: "s2", name: "Saída da dama",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/samba/04-saida-dama.mp4",
+            cues: ["Dama sai do eixo / abre conforme a condução.", "Cavalheiro dá espaço sem soltar a conexão."],
+            tip: "Olhe o momento em que ela ‘sai’ — é o ponto-chave."
           },
           {
-            id: "s3", name: "Giro da conduzida (cruzado)",
-            level: "intermediário", aula: "Aula 3",
-            cues: [
-              "Condutor eleva a mão esquerda (sinal de giro).",
-              "Conduzida gira no sentido horário sobre o pé direito.",
-              "Pé esquerdo cruza na frente ao completar a volta.",
-              "Condutor dá espaço com o corpo — não puxe o braço."
-            ],
-            tip: "O giro começa no peito da conduzida; a mão só indica direção."
-          },
-          {
-            id: "s4", name: "Gancho",
-            level: "intermediário", aula: "Aula 4",
-            cues: [
-              "Da caminhada, condutor ‘prende’ a conduzida no eixo.",
-              "Conduzida encaixa o gancho com a perna livre atrás da perna do condutor.",
-              "Saída: soltar no tempo 3–4 para retomar a caminhada."
-            ],
-            tip: "Sem pressão no ombro — o gancho é perna + eixo, não força de braço."
-          },
-          {
-            id: "s5", name: "Picadinho",
-            level: "intermediário", aula: "Aula 5",
-            cues: [
-              "Passos curtos e rápidos no lugar, quase no mesmo ponto.",
-              "Joelho ‘mola’ a cada marcação.",
-              "Manter conexão de mãos sem tensionar."
-            ],
-            tip: "Quanto menor o passo, mais limpo fica o ritmo."
-          },
-          {
-            id: "s6", name: "Tirada de perna",
-            level: "avançado", aula: "Aula 7",
-            cues: [
-              "Condutor cria espaço lateral com o tronco.",
-              "Conduzida estende a perna livre com ponta no chão.",
-              "Recolher no tempo certo para não perder o eixo."
-            ],
-            tip: "Extensão da perna vem do quadril, não do joelho ‘chutado’."
-          },
-          {
-            id: "s7", name: "Bônus / romântico",
-            level: "avançado", aula: "Aula 8",
-            cues: [
-              "Aproximação do frame (peito a peito mais fechado).",
-              "Passos menores, mais pausa no 2.",
-              "Saída suave de volta à caminhada."
-            ],
-            tip: "É intenção musical, não abraço apertado."
-          },
-          {
-            id: "s8", name: "Cruzado atrás",
-            level: "avançado", aula: "Aula 9",
-            cues: [
-              "Pé livre cruza atrás do pé de apoio.",
-              "Peso transfere só depois do cruzamento estável.",
-              "Olhar na direção do deslocamento."
-            ],
+            id: "s3", name: "Cruzadinho",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/samba/05-cruzadinho.mp4",
+            cues: ["Pés cruzam no tempo do samba.", "Mantenha o frame estável no cruzamento."],
             tip: "Se perder o equilíbrio, encurte o cruzamento."
+          },
+          {
+            id: "s4", name: "Giro da dama",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/samba/06-giro-dama.mp4",
+            cues: ["Sinal de mão para o giro.", "Dama gira e volta de frente."],
+            tip: "O giro começa no peito; a mão só indica direção."
+          },
+          {
+            id: "s5", name: "Balanço",
+            level: "base", aula: "Aula 17/12", video: "clips/samba/07-balanco.mp4",
+            cues: ["Transferência de peso no lugar.", "Quadril acompanha sem exagerar."],
+            tip: "Pense em transferir peso, não em balançar o tronco."
+          },
+          {
+            id: "s6", name: "Saída do Malandro",
+            level: "avançado", aula: "Aula 17/12", video: "clips/samba/08-saida-malandro.mp4",
+            cues: ["Figura clássica — saída do malandro.", "Foque na entrada e na saída limpa."],
+            tip: "Use 0,75× na primeira vez pra pegar o timing."
+          },
+          {
+            id: "s7", name: "Inversão",
+            level: "avançado", aula: "Aula 17/12", video: "clips/samba/09-inversao.mp4",
+            cues: ["Troca / inversão de lado ou papel no eixo.", "Clip curto — loop até gravar."],
+            tip: "Pause no meio da inversão — é onde o eixo costuma vacilar."
+          },
+          {
+            id: "s8", name: "Deslocamento",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/samba/10-deslocamento.mp4",
+            cues: ["Casal se desloca pela pista mantendo o frame.", "Passos do mesmo tamanho."],
+            tip: "Se um anda mais que o outro, o eixo quebra."
+          },
+          {
+            id: "s9", name: "Oito",
+            level: "avançado", aula: "Aula 17/12", video: "clips/samba/01-oito.mp4",
+            cues: ["Figura do oito na gafieira.", "Vídeo dedicado (~40s) — veja o desenho no chão."],
+            tip: "O ‘8’ fica claro se você olhar o caminho dos pés em 0,5×."
+          },
+          {
+            id: "s10", name: "Giro com trava",
+            level: "avançado", aula: "Aula 17/12", video: "clips/samba/02-giro-com-trava.mp4",
+            cues: ["Giro com trava — trava o eixo no momento certo.", "Vídeo dedicado (~40s)."],
+            tip: "Pause no instante da trava — é o detalhe da figura."
           }
         ]
       },
@@ -1042,9 +1020,9 @@
       }
     ];
 
-    /* Default unlocks: forró + sertanejo = aulas com vídeo real liberadas */
+    /* Default unlocks: ritmos com vídeo real liberados */
     const DEFAULT_UNLOCKS = {
-      samba: ["s1", "s2", "s3", "s4"],
+      samba: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"],
       forro: ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14", "f15"],
       sertanejo: ["z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8", "z9", "z10", "z11"],
       bolero: ["b1", "b2"]
