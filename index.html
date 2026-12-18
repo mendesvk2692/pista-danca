@@ -719,8 +719,8 @@
     }
     unlockIfNeeded();
 
-    const STORAGE_KEY = "pista-unlocks-v2";
-    const PRACTICE_KEY = "pista-practice-v2";
+    const STORAGE_KEY = "pista-unlocks-v3";
+    const PRACTICE_KEY = "pista-practice-v3";
 
     const DANCES = [
       {
@@ -911,6 +911,79 @@
         ]
       },
       {
+        id: "sertanejo",
+        name: "Sertanejo",
+        teacher: "Aula 17/12",
+        steps: [
+          {
+            id: "z1", name: "Base 1:1",
+            level: "base", aula: "Aula 17/12", video: "clips/sertanejo/03-base-1para1.mp4",
+            cues: ["Base um pra um — marcações curtas.", "Assista em 0,5× pra ver a transferência de peso."],
+            tip: "É a base de tudo no sertanejo — memorize antes das figuras."
+          },
+          {
+            id: "z2", name: "Base Frente e Trás",
+            level: "base", aula: "Aula 17/12", video: "clips/sertanejo/04-base-frente-tras.mp4",
+            cues: ["Deslocamento frente e trás no eixo do casal.", "Mantenha o frame estável."],
+            tip: "Compare com a Base 1:1: mesmo ritmo, eixo diferente."
+          },
+          {
+            id: "z3", name: "Movimentação lateral",
+            level: "base", aula: "Aula 17/12", video: "clips/sertanejo/05-movimentacao-lateral.mp4",
+            cues: ["Dois trechos da aula colados (1:30–2:17 e 3:28–4:02).", "Deslocamento lateral mantendo conexão."],
+            tip: "O clip junta as duas passagens da aula pra facilitar o treino."
+          },
+          {
+            id: "z4", name: "Meia lua",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/sertanejo/06-meia-lua.mp4",
+            cues: ["Figura da meia lua.", "Olhe o caminho dos pés em 0,5×."],
+            tip: "Pause no meio do arco — é onde o eixo costuma vacilar."
+          },
+          {
+            id: "z5", name: "Movimentação pra frente",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/sertanejo/07-movimentacao-frente.mp4",
+            cues: ["Casal anda pra frente mantendo o frame.", "Passos do mesmo tamanho."],
+            tip: "Se um anda mais que o outro, o eixo quebra."
+          },
+          {
+            id: "z6", name: "Balanço",
+            level: "base", aula: "Aula 17/12", video: "clips/sertanejo/08-balanco.mp4",
+            cues: ["Transferência de peso no lugar.", "Clip curto — loop até gravar."],
+            tip: "Pense em transferir peso, não em balançar o tronco."
+          },
+          {
+            id: "z7", name: "Giro da dama",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/sertanejo/09-giro-dama.mp4",
+            cues: ["Sinal de mão para o giro.", "Dama gira e volta de frente ao cavalheiro."],
+            tip: "O giro começa no peito; a mão só indica direção."
+          },
+          {
+            id: "z8", name: "Giro do cavalheiro",
+            level: "intermediário", aula: "Aula 17/12", video: "clips/sertanejo/10-giro-cavalheiro.mp4",
+            cues: ["Agora quem gira é o cavalheiro.", "Dama sustenta espaço e conexão."],
+            tip: "Clip curto — use 0,5×."
+          },
+          {
+            id: "z9", name: "Enrolar a dama",
+            level: "avançado", aula: "Aula 17/12", video: "clips/sertanejo/11-enrolar-dama.mp4",
+            cues: ["Condução enrolando a dama.", "Desenrolar no tempo da frase."],
+            tip: "Não enrole o ombro — só braço e conexão."
+          },
+          {
+            id: "z10", name: "Toalha",
+            level: "avançado", aula: "Aula 17/12", video: "clips/sertanejo/02-toalha.mp4",
+            cues: ["Figura da toalha (0:00–1:20 do vídeo).", "Costas / troca de lado conforme a condução."],
+            tip: "Foque nas entradas e saídas — o meio se encaixa depois."
+          },
+          {
+            id: "z11", name: "Giro com braço cruzado",
+            level: "avançado", aula: "Aula 17/12", video: "clips/sertanejo/01-giro-braco-cruzado.mp4",
+            cues: ["Giro com braço cruzado (nome a confirmar com o professor).", "Vídeo dedicado (~1 min) — veja a troca de braço."],
+            tip: "Se o professor tiver o nome técnico, a gente renomeia depois."
+          }
+        ]
+      },
+      {
         id: "bolero",
         name: "Bolero",
         teacher: "Prof. Ricardo",
@@ -969,10 +1042,11 @@
       }
     ];
 
-    /* Default unlocks: forró = aula inteira liberada (demo com vídeo real) */
+    /* Default unlocks: forró + sertanejo = aulas com vídeo real liberadas */
     const DEFAULT_UNLOCKS = {
       samba: ["s1", "s2", "s3", "s4"],
       forro: ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14", "f15"],
+      sertanejo: ["z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8", "z9", "z10", "z11"],
       bolero: ["b1", "b2"]
     };
 
